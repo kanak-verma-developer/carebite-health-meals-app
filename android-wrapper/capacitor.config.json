@@ -1,0 +1,11 @@
+{
+  "appId": "com.carebite.app",
+  "appName": "CareBite",
+  "webDir": "www",
+  "backgroundColor": "#FAF8F3",
+  "server": { "androidScheme": "https", "cleartext": false },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#FAF8F3", "showSpinner": false, "androidScaleType": "CENTER_INSIDE" },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

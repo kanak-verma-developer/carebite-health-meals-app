@@ -1,0 +1,81 @@
+/* CareBite end-to-end API test.  Usage: (server running with SEED_DEMO=1)  node tests/e2e.js [baseUrl] */
+const BASE = process.argv[2] || 'http://localhost:' + (process.env.PORT || 3000);
+let pass = 0, fail = 0; const failures = [];
+const ok = (name, cond, extra) => { if (cond) { pass++; console.log('  PASS', name); } else { fail++; failures.push(name); console.log('  FAIL', name, extra !== undefined ? '-> ' + JSON.stringify(extra).slice(0, 200) : ''); } };
+async function call(method, path, body, token) {
+  const r = await fetch(BASE + path, { method, headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: body ? JSON.stringify(body) : undefined });
+  let j = null; try { j = await r.json(); } catch (e) {} return { s: r.status, j };
+}
+(async () => {
+  const adminPass = process.env.ADMIN_PASSWORD || 'CareBite@Admin2026';
+  console.log('# Health & public'); let r = await call('GET', '/api/health'); ok('health', r.s === 200 && r.j.ok);
+  r = await call('GET', '/api/meals'); ok('meals public list', r.s === 200, r.s);
+  r = await call('GET', '/'); ok('home page served', r.s === 200 || r.s === 304, r.s);
+  console.log('# Auth');
+  const cust = await call('POST', '/api/auth/login', { phone: '9876543210', password: 'Care@1234' }); ok('customer login', cust.s === 200 && cust.j.token, cust);
+  const kit = await call('POST', '/api/auth/login', { phone: '9876500001', password: 'Kitchen@1234' }); ok('kitchen login', kit.s === 200 && kit.j.token);
+  const rid = await call('POST', '/api/auth/login', { phone: '9876500004', password: 'Rider@1234' }); ok('rider login', rid.s === 200 && rid.j.token);
+  const adm = await call('POST', '/api/auth/login', { phone: '9876500003', password: adminPass }); ok('admin login', adm.s === 200 && adm.j.token);
+  r = await call('POST', '/api/auth/login', { phone: '9876543210', password: 'wrong' }); ok('wrong password rejected', r.s === 401);
+  r = await call('GET', '/api/state'); ok('state needs login', r.s === 401);
+  r = await call('GET', '/api/admin/pending', null, cust.j.token); ok('customer cannot open admin', r.s === 403, r.s);
+  r = await call('POST', '/api/auth/signup', { phone: '9876500099', name: 'Hacker', role: 'Admin', password: 'Abcdef12' }); ok('cannot self-signup as admin', r.s === 403, r);
+  r = await call('POST', '/api/auth/signup', { phone: '9123456780', name: 'Test User', role: 'Customer', password: 'password' }); ok('weak password rejected', r.s === 400);
+  const ph = '9' + String(Date.now()).slice(-9);
+  r = await call('POST', '/api/auth/signup', { phone: ph, name: 'New Customer', role: 'Customer', password: 'Strong#2026x' }); ok('new customer signup', r.s === 200 && r.j.token, r);
+  const T = cust.j.token;
+  console.log('# Pricing & orders');
+  const items = [{ id: 'khichdi', qty: 2 }, { id: 'soup', qty: 1 }];
+  r = await call('POST', '/api/orders/quote', { items }, T); ok('quote works', r.s === 200 && r.j.total > 0, r);
+  const q = r.j; console.log('   quote:', JSON.stringify(q).slice(0, 220));
+  r = await call('POST', '/api/orders/quote', { items: [{ id: 'khichdi', qty: 2, price: 1 }] }, T); ok('client price ignored', r.s === 200 && r.j.total > 100, r);
+  r = await call('POST', '/api/orders/quote', { items: [{ id: 'nope', qty: 1 }] }, T); ok('unknown dish rejected', r.s === 400);
+  r = await call('POST', '/api/orders/quote', { items: [{ id: 'khichdi', qty: -3 }] }, T); ok('negative qty rejected', r.s === 400);
+  r = await call('POST', '/api/orders/quote', { items: [{ id: 'khichdi', qty: 999 }] }, T); ok('huge qty rejected', r.s === 400);
+  r = await call('POST', '/api/orders', { items }, T); ok('order without address rejected', r.s === 400);
+  r = await call('POST', '/api/orders', { items, address: '12 Civil Lines, Meerut 250001' }, T); ok('COD order placed', r.s === 200 && r.j.id, r);
+  const oid = r.j && r.j.id;
+  r = await call('POST', '/api/orders', { items: [{ id: 'khichdi', qty: 20 }, { id: 'daliya', qty: 20 }], address: '12 Civil Lines, Meerut' }, T); ok('COD over limit rejected', r.s === 400, r);
+  console.log('# Kitchen -> rider -> delivery');
+  r = await call('POST', `/api/orders/${oid}/deliver`, null, rid.j.token); ok('rider cannot deliver early', r.s !== 200, r.s);
+  r = await call('POST', `/api/orders/${oid}/accept`, null, T); ok('customer cannot accept', r.s === 403);
+  r = await call('POST', `/api/orders/${oid}/accept`, null, kit.j.token); ok('kitchen accepts', r.s === 200, r);
+  for (let i = 0; i < 2; i++) { r = await call('POST', `/api/orders/${oid}/advance`, null, kit.j.token); ok('kitchen advance ' + (i + 1), r.s === 200, r); }
+  r = await call('POST', `/api/orders/${oid}/pickup`, null, rid.j.token); ok('rider pickup (packed)', r.s === 200 || r.s === 400 || r.s === 409, r);
+  console.log('   pickup status', r.s, JSON.stringify(r.j));
+  r = await call('GET', '/api/orders', null, T); ok('customer sees own orders', r.s === 200 && r.j.orders && r.j.orders.some(o => o.id == oid), r.s);
+  r = await call('POST', `/api/orders/${oid}/deliver`, null, rid.j.token); ok('rider delivers', r.s === 200, r);
+  r = await call('GET', '/api/state', null, T); ok('coins credited after delivery', r.s === 200 && r.j.wallet.careCoins > 3, r.j && r.j.wallet);
+  r = await call('POST', '/api/orders/' + oid + '/cancel', null, T); ok('delivered order cannot be cancelled', r.s >= 400, r.s);
+  r = await call('POST', '/api/orders', { items: [{ id: 'daliya', qty: 1 }], address: '5 Test Road, Meerut' }, T); const o2 = r.j && r.j.id; ok('second order placed', !!o2, r);
+  r = await call('POST', '/api/orders/' + o2 + '/cancel', null, T); ok('customer cancels new order', r.s === 200, r);
+  r = await call('POST', '/api/orders/' + o2 + '/cancel', null, T); ok('double cancel blocked', r.s >= 400, r.s);
+  r = await call('GET', '/api/admin/econ', null, adm.j.token); ok('admin economics', r.s === 200, r.s);
+  r = await call('GET', '/api/admin/econ', null, T); ok('customer blocked from economics', r.s === 403, r.s);
+  console.log('# ML models');
+  r = await call('GET', '/api/ml/recommend?k=6', null, T); ok('ml recommend works', r.s === 200 && r.j.items.length === 6 && r.j.items[0].name, r);
+  r = await call('GET', '/api/ml/recommend'); ok('ml recommend needs login', r.s === 401);
+  r = await call('GET', '/api/ml/similar/khichdi?k=3', null, T); ok('ml similar works', r.s === 200 && r.j.items.length === 3, r);
+  r = await call('GET', '/api/ml/similar/not-a-meal', null, T); ok('ml similar unknown meal 404', r.s === 404, r.s);
+  r = await call('POST', '/api/ml/intent', { text: '2 khichdi aur ek soup chahiye' }, T); ok('intent order_food', r.s === 200 && r.j.intent === 'order_food', r);
+  r = await call('POST', '/api/ml/intent', { text: 'mera order kaha hai' }, T); ok('intent track_order', r.s === 200 && r.j.intent === 'track_order', r);
+  r = await call('POST', '/api/ml/intent', { text: '' }, T); ok('intent rejects empty', r.s === 400);
+  r = await call('GET', '/api/ml/status', null, T); ok('ml status admin only', r.s === 403);
+  r = await call('GET', '/api/ml/status', null, adm.j.token); ok('ml status for admin', r.s === 200 && r.j.recommender.meals >= 72, r);
+  // allergy safety: a dairy-allergic customer must NEVER be recommended a dairy dish
+  const ph2 = '9' + String(Date.now() + 7).slice(-9); const su = await call('POST', '/api/auth/signup', { phone: ph2, name: 'Allergy Tester', role: 'Customer', password: 'Strong#2026x' }); const T2 = su.j.token;
+  r = await call('PUT', '/api/state', { data: { user: { allergyTags: ['dairy', 'gluten'], allergies: 'peanut', dietType: 'Diabetic diet', condition: 'Diabetes' } } }, T2); ok('profile saved', r.s === 200, r);
+  const meals = require('../meals.json'); const byId = Object.fromEntries(meals.map(m => [m.id, m]));
+  r = await call('GET', '/api/ml/recommend?k=12', null, T2); const bad = (r.j.items || []).filter(i => byId[i.id] && (byId[i.id].allergens.includes('dairy') || byId[i.id].allergens.includes('gluten') || /peanut/i.test(byId[i.id].ingredients)));
+  ok('ml never recommends allergens (dairy/gluten/peanut)', r.s === 200 && r.j.items.length > 0 && bad.length === 0, bad.map(b => b.id));
+  ok('ml diet profile used (diabetic dishes first)', (r.j.items || []).slice(0, 3).every(i => byId[i.id] && byId[i.id].tags.includes('diabetic')), (r.j.items || []).slice(0, 3));
+  r = await call('GET', '/api/ml/similar/khichdi?k=8', null, T2); ok('similar also allergy-safe', r.s === 200 && r.j.items.every(i => byId[i.id] && !byId[i.id].allergens.includes('dairy') && !byId[i.id].allergens.includes('gluten')), r.j);
+  console.log('# AI chat safety');
+  r = await call('POST', '/api/ai/chat', { message: 'mujhe seene mein dard ho raha hai saans nahi aa rahi', mode: 'health' }, T); ok('emergency message, no crash', r.s === 200 && /emergency|112|doctor|hospital/i.test(JSON.stringify(r.j)), r);
+  r = await call('POST', '/api/ai/chat', { message: 'which medicine should I take for fever', mode: 'health' }, T); ok('no prescribing', r.s === 200 && /not|cannot|doctor|pharmac/i.test(JSON.stringify(r.j)), r);
+  r = await call('POST', '/api/ai/chat', { message: 'hello' }); ok('ai needs login', r.s === 401);
+  console.log('# Injection / abuse');
+  r = await call('POST', '/api/auth/login', { phone: "' OR 1=1 --", password: 'x' }); ok('sqli login safe', r.s === 401 || r.s === 400, r.s);
+  r = await call('POST', '/api/auth/login', '{bad json'); ok('bad json handled', r.s >= 400 && r.s < 500, r.s);
+  console.log(`\nRESULT: ${pass} passed, ${fail} failed`); if (fail) { console.log('Failed:', failures.join(' | ')); process.exit(1); }
+})().catch(e => { console.error('TEST CRASH', e); process.exit(2); });

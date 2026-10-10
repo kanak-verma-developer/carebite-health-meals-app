@@ -1,0 +1,1337 @@
+[
+ {
+  "id": "khichdi",
+  "name": "Moong Dal Khichdi",
+  "kitchen": "Heart Kitchen",
+  "price": 120,
+  "kcal": 320,
+  "protein": 12,
+  "carbs": 45,
+  "fat": 8,
+  "tags": [
+   "heart",
+   "recovery",
+   "soft"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Moong dal, rice, ghee, cumin, ginger, carrot, beans, salt",
+  "desc": "Light, easy to digest and perfect for recovery and heart patients."
+ },
+ {
+  "id": "daliya",
+  "name": "Vegetable Daliya",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 100,
+  "kcal": 260,
+  "protein": 8,
+  "carbs": 40,
+  "fat": 5,
+  "tags": [
+   "diabetic",
+   "normal"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": "Broken wheat, carrot, beans, peas, cumin, light oil",
+  "desc": "Low-GI broken wheat porridge loaded with fresh vegetables."
+ },
+ {
+  "id": "soup",
+  "name": "Vegetable Soup",
+  "kitchen": "Mom's Kitchen",
+  "price": 90,
+  "kcal": 120,
+  "protein": 5,
+  "carbs": 18,
+  "fat": 2,
+  "tags": [
+   "liquid",
+   "recovery",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Mixed vegetables, pepper, herbs, light broth",
+  "desc": "Warm, clear vegetable soup — gentle on the stomach."
+ },
+ {
+  "id": "cheela",
+  "name": "Moong Dal Cheela",
+  "kitchen": "Heart Kitchen",
+  "price": 80,
+  "kcal": 210,
+  "protein": 14,
+  "carbs": 22,
+  "fat": 6,
+  "tags": [
+   "diabetic",
+   "highprotein"
+  ],
+  "allergens": [],
+  "ingredients": "Moong dal, ginger, coriander, light oil",
+  "desc": "Protein-rich savoury pancake made with minimal oil."
+ },
+ {
+  "id": "roti",
+  "name": "Soft Roti + Sabzi",
+  "kitchen": "Tasty Home",
+  "price": 110,
+  "kcal": 300,
+  "protein": 9,
+  "carbs": 48,
+  "fat": 7,
+  "tags": [
+   "soft",
+   "senior"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": "Wheat flour, seasonal vegetables, light spices",
+  "desc": "Extra-soft roti with a mildly spiced seasonal sabzi."
+ },
+ {
+  "id": "milk",
+  "name": "Haldi Milk",
+  "kitchen": "Mom's Kitchen",
+  "price": 60,
+  "kcal": 140,
+  "protein": 6,
+  "carbs": 12,
+  "fat": 6,
+  "tags": [
+   "liquid",
+   "senior"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Milk, turmeric, honey, pinch of pepper",
+  "desc": "Turmeric milk to soothe the body and support recovery."
+ },
+ {
+  "id": "fruit",
+  "name": "Seasonal Fruit Bowl",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 70,
+  "kcal": 150,
+  "protein": 2,
+  "carbs": 35,
+  "fat": 1,
+  "tags": [
+   "normal",
+   "kids",
+   "mood"
+  ],
+  "allergens": [],
+  "ingredients": "Seasonal fruits of the day",
+  "desc": "Fresh seasonal fruits with no added sugar."
+ },
+ {
+  "id": "paneer",
+  "name": "Steamed Paneer Bhurji",
+  "kitchen": "Heart Kitchen",
+  "price": 140,
+  "kcal": 280,
+  "protein": 18,
+  "carbs": 10,
+  "fat": 16,
+  "tags": [
+   "highprotein"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Paneer, capsicum, light spices, no added salt",
+  "desc": "Low-sodium steamed paneer bhurji, rich in protein. Not tagged for kidney diets because of its protein and phosphorus content."
+ },
+ {
+  "id": "stew",
+  "name": "Low-Potassium Veg Stew",
+  "kitchen": "Tasty Home",
+  "price": 100,
+  "kcal": 180,
+  "protein": 6,
+  "carbs": 24,
+  "fat": 5,
+  "tags": [
+   "kidney",
+   "liver"
+  ],
+  "allergens": [],
+  "ingredients": "Cabbage, cauliflower, carrot, light broth",
+  "desc": "Kidney and liver-friendly stew made with low-potassium vegetables."
+ },
+ {
+  "id": "oats",
+  "name": "Oats Porridge",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 85,
+  "kcal": 220,
+  "protein": 8,
+  "carbs": 32,
+  "fat": 4,
+  "tags": [
+   "diabetic",
+   "liver",
+   "senior"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy"
+  ],
+  "ingredients": "Oats, low-fat milk, cinnamon",
+  "desc": "Fibre-rich oats porridge, gentle on the liver and blood sugar."
+ },
+ {
+  "id": "m1_barleykhichdi",
+  "name": "Barley Khichdi",
+  "kitchen": "Heart Kitchen",
+  "price": 114,
+  "kcal": 255,
+  "protein": 10,
+  "carbs": 42,
+  "fat": 5,
+  "tags": [
+   "heart",
+   "recovery"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy"
+  ],
+  "ingredients": "Barley, moong dal, carrot, beans, cumin, ginger, 1 tsp ghee, salt",
+  "desc": "Fibre-rich barley and moong dal khichdi, cooked soft with just a teaspoon of ghee."
+ },
+ {
+  "id": "m2_oatsidli",
+  "name": "Oats Idli",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 126,
+  "kcal": 175,
+  "protein": 7,
+  "carbs": 30,
+  "fat": 3,
+  "tags": [
+   "heart",
+   "recovery"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy"
+  ],
+  "ingredients": "Oats, semolina, curd, grated carrot, mustard seeds, curry leaves, salt",
+  "desc": "Two steamed idlis made with oats and semolina, light on the stomach and low in oil."
+ },
+ {
+  "id": "m3_lowoilpoha",
+  "name": "Low-Oil Poha",
+  "kitchen": "Mom's Kitchen",
+  "price": 138,
+  "kcal": 210,
+  "protein": 5,
+  "carbs": 38,
+  "fat": 4,
+  "tags": [
+   "heart",
+   "recovery"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Flattened rice (poha), peas, carrot, onion, mustard seeds, curry leaves, turmeric, lemon, 1 tsp oil",
+  "desc": "Quick-cooked flattened rice with peas and carrot, tempered with only a teaspoon of oil."
+ },
+ {
+  "id": "m4_tomatobasilsou",
+  "name": "Tomato Basil Soup",
+  "kitchen": "Tasty Home",
+  "price": 109,
+  "kcal": 95,
+  "protein": 3,
+  "carbs": 14,
+  "fat": 3,
+  "tags": [
+   "heart",
+   "recovery"
+  ],
+  "allergens": [],
+  "ingredients": "Tomato, basil, carrot, black pepper, a little olive oil, salt",
+  "desc": "Smooth tomato soup with fresh basil and black pepper, no cream added. Tomatoes are rich in potassium, so not suited to kidney diets."
+ },
+ {
+  "id": "m5_bittergourdsab",
+  "name": "Bitter Gourd Sabzi with Roti",
+  "kitchen": "Sunrise Kitchen",
+  "price": 101,
+  "kcal": 245,
+  "protein": 8,
+  "carbs": 38,
+  "fat": 7,
+  "tags": [
+   "heart",
+   "diabetic"
+  ],
+  "allergens": [
+   "gluten",
+   "onion"
+  ],
+  "ingredients": "Bitter gourd, onion, turmeric, cumin, whole-wheat roti (2), 1 tsp oil",
+  "desc": "Lightly spiced bitter gourd sabzi with two whole-wheat rotis, a classic pairing for blood-sugar care."
+ },
+ {
+  "id": "m6_methithepla",
+  "name": "Methi Thepla",
+  "kitchen": "Wellness Bowl",
+  "price": 135,
+  "kcal": 245,
+  "protein": 9,
+  "carbs": 34,
+  "fat": 8,
+  "tags": [
+   "heart",
+   "diabetic"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy"
+  ],
+  "ingredients": "Whole-wheat flour, fenugreek (methi) leaves, curd, turmeric, ajwain, minimal oil",
+  "desc": "Two whole-wheat theplas with fresh fenugreek leaves, cooked on a tawa with minimal oil."
+ },
+ {
+  "id": "m7_ragidosa",
+  "name": "Ragi Dosa",
+  "kitchen": "Heart Kitchen",
+  "price": 134,
+  "kcal": 205,
+  "protein": 6,
+  "carbs": 36,
+  "fat": 4,
+  "tags": [
+   "heart",
+   "diabetic"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Ragi (finger millet) flour, rice flour, buttermilk, cumin, curry leaves, minimal oil",
+  "desc": "Crisp gluten-free dosa made from finger millet (ragi), with a slow-release carb profile."
+ },
+ {
+  "id": "m8_multigrainsoft",
+  "name": "Multigrain Soft Roti with Veg",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 119,
+  "kcal": 240,
+  "protein": 9,
+  "carbs": 40,
+  "fat": 5,
+  "tags": [
+   "heart",
+   "soft"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": "Multigrain flour (wheat, oats, ragi), mixed vegetables, turmeric, cumin, minimal oil",
+  "desc": "Soft multigrain rotis served with a mild, onion-free mixed vegetable sabzi."
+ },
+ {
+  "id": "m9_hearthealthyve",
+  "name": "Heart-Healthy Veg Stew",
+  "kitchen": "Mom's Kitchen",
+  "price": 103,
+  "kcal": 175,
+  "protein": 4,
+  "carbs": 24,
+  "fat": 7,
+  "tags": [
+   "heart",
+   "soft"
+  ],
+  "allergens": [],
+  "ingredients": "Carrot, beans, peas, potato, light coconut milk, black pepper, ginger, a little oil",
+  "desc": "Gentle vegetable stew simmered in light coconut milk with pepper and ginger."
+ },
+ {
+  "id": "m10_bottlegourdcur",
+  "name": "Bottle Gourd Curry",
+  "kitchen": "Tasty Home",
+  "price": 92,
+  "kcal": 75,
+  "protein": 2,
+  "carbs": 10,
+  "fat": 3,
+  "tags": [
+   "kidney",
+   "liver"
+  ],
+  "allergens": [],
+  "ingredients": "Bottle gourd, turmeric, cumin, coriander powder, ginger, a little oil, no added salt",
+  "desc": "Mild bottle gourd (lauki) curry, low in potassium and sodium. Cooked without onion or garlic."
+ },
+ {
+  "id": "m11_cauliflowerric",
+  "name": "Cauliflower Rice",
+  "kitchen": "Sunrise Kitchen",
+  "price": 114,
+  "kcal": 90,
+  "protein": 4,
+  "carbs": 12,
+  "fat": 3,
+  "tags": [
+   "kidney",
+   "liver"
+  ],
+  "allergens": [],
+  "ingredients": "Cauliflower, carrot, capsicum, cumin, lemon juice, a little oil, low salt",
+  "desc": "Finely grated cauliflower sauteed with carrot and capsicum, a low-potassium alternative to rice."
+ },
+ {
+  "id": "m12_lowsodiumvegpu",
+  "name": "Low-Sodium Veg Pulao",
+  "kitchen": "Wellness Bowl",
+  "price": 110,
+  "kcal": 240,
+  "protein": 5,
+  "carbs": 44,
+  "fat": 5,
+  "tags": [
+   "kidney",
+   "liver"
+  ],
+  "allergens": [],
+  "ingredients": "Basmati rice, carrot, cabbage, capsicum, whole spices, a little oil, no added salt",
+  "desc": "Fragrant vegetable pulao made with whole spices and no added salt."
+ },
+ {
+  "id": "m13_ridgegourdcurr",
+  "name": "Ridge Gourd Curry",
+  "kitchen": "Heart Kitchen",
+  "price": 133,
+  "kcal": 70,
+  "protein": 2,
+  "carbs": 9,
+  "fat": 3,
+  "tags": [
+   "kidney",
+   "liver"
+  ],
+  "allergens": [],
+  "ingredients": "Ridge gourd, turmeric, cumin, ginger, a little oil, low salt",
+  "desc": "Soft ridge gourd (turai) curry with light spices, easy on the kidneys and liver."
+ },
+ {
+  "id": "m14_rajmabowllowsa",
+  "name": "Rajma Bowl (Low Salt)",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 122,
+  "kcal": 310,
+  "protein": 14,
+  "carbs": 52,
+  "fat": 5,
+  "tags": [
+   "highprotein",
+   "normal"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Kidney beans (rajma), rice, tomato, onion, ginger, cumin, low salt",
+  "desc": "Protein-rich rajma with rice and low salt. High in potassium and phosphorus, so not suitable for kidney diets."
+ },
+ {
+  "id": "m15_chanamasalalig",
+  "name": "Chana Masala (Light Oil)",
+  "kitchen": "Mom's Kitchen",
+  "price": 121,
+  "kcal": 260,
+  "protein": 13,
+  "carbs": 38,
+  "fat": 6,
+  "tags": [
+   "highprotein",
+   "diabetic"
+  ],
+  "allergens": [
+   "onion",
+   "garlic"
+  ],
+  "ingredients": "Chickpeas, onion, tomato, garlic, ginger, cumin, coriander, light oil",
+  "desc": "Chickpea curry with a lower-GI profile, cooked in light oil. High in potassium, so not suited to kidney diets."
+ },
+ {
+  "id": "m16_cucumbermoongs",
+  "name": "Cucumber Moong Salad",
+  "kitchen": "Tasty Home",
+  "price": 75,
+  "kcal": 100,
+  "protein": 6,
+  "carbs": 14,
+  "fat": 2,
+  "tags": [
+   "kidney",
+   "diabetic"
+  ],
+  "allergens": [],
+  "ingredients": "Cucumber, soaked moong dal, lemon juice, coriander, roasted cumin, low salt",
+  "desc": "Cooling salad of cucumber and soaked moong with lemon and coriander."
+ },
+ {
+  "id": "m17_sproutssaladno",
+  "name": "Sprouts Salad (No Sugar)",
+  "kitchen": "Sunrise Kitchen",
+  "price": 79,
+  "kcal": 135,
+  "protein": 9,
+  "carbs": 20,
+  "fat": 2,
+  "tags": [
+   "diabetic",
+   "highprotein"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Moong sprouts, cucumber, onion, lemon juice, coriander, chaat masala",
+  "desc": "Crunchy moong sprouts with onion, cucumber and lemon, no added sugar."
+ },
+ {
+  "id": "m18_papayabowl",
+  "name": "Papaya Bowl",
+  "kitchen": "Wellness Bowl",
+  "price": 86,
+  "kcal": 65,
+  "protein": 1,
+  "carbs": 15,
+  "fat": 0,
+  "tags": [
+   "liver",
+   "diabetic"
+  ],
+  "allergens": [],
+  "ingredients": "Ripe papaya (about 150 g), mint, a squeeze of lime",
+  "desc": "A small bowl of ripe papaya, gentle on digestion. Portion kept small for blood-sugar care."
+ },
+ {
+  "id": "m19_lowfatcurdbowl",
+  "name": "Low-Fat Curd Bowl",
+  "kitchen": "Heart Kitchen",
+  "price": 78,
+  "kcal": 90,
+  "protein": 9,
+  "carbs": 9,
+  "fat": 2,
+  "tags": [
+   "liver",
+   "diabetic"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Low-fat curd, cucumber, roasted cumin, pinch of rock salt",
+  "desc": "Cool low-fat curd with cucumber and roasted cumin, no added sugar."
+ },
+ {
+  "id": "m20_steamedvegetab",
+  "name": "Steamed Vegetable Platter",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 92,
+  "kcal": 95,
+  "protein": 4,
+  "carbs": 18,
+  "fat": 1,
+  "tags": [
+   "liver",
+   "senior"
+  ],
+  "allergens": [],
+  "ingredients": "Carrot, beans, pumpkin, broccoli, black pepper, lemon juice",
+  "desc": "Steamed carrot, beans, pumpkin and broccoli with pepper and lemon, no oil."
+ },
+ {
+  "id": "m21_turmericricese",
+  "name": "Turmeric Rice (Senior-Friendly)",
+  "kitchen": "Mom's Kitchen",
+  "price": 109,
+  "kcal": 240,
+  "protein": 5,
+  "carbs": 46,
+  "fat": 4,
+  "tags": [
+   "liver",
+   "senior",
+   "soft"
+  ],
+  "allergens": [],
+  "ingredients": "Rice, turmeric, cumin, curry leaves, a little oil, salt",
+  "desc": "Soft, mildly spiced turmeric rice that is easy to chew and digest."
+ },
+ {
+  "id": "m22_softidliwithsa",
+  "name": "Soft Idli with Sambar",
+  "kitchen": "Tasty Home",
+  "price": 91,
+  "kcal": 215,
+  "protein": 9,
+  "carbs": 38,
+  "fat": 3,
+  "tags": [
+   "senior",
+   "soft"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Rice, urad dal, toor dal, mixed vegetables, tamarind, onion, mustard seeds, sambar spices",
+  "desc": "Fluffy rice-and-urad idlis (naturally gluten-free) with a mild vegetable sambar."
+ },
+ {
+  "id": "m23_mashedvegetabl",
+  "name": "Mashed Vegetable Khichdi",
+  "kitchen": "Sunrise Kitchen",
+  "price": 95,
+  "kcal": 240,
+  "protein": 9,
+  "carbs": 40,
+  "fat": 5,
+  "tags": [
+   "senior",
+   "soft"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Rice, moong dal, carrot, pumpkin, 1 tsp ghee, turmeric, salt",
+  "desc": "Very soft khichdi with mashed vegetables and a little ghee, easy to swallow."
+ },
+ {
+  "id": "m24_bananaporridge",
+  "name": "Banana Porridge",
+  "kitchen": "Wellness Bowl",
+  "price": 85,
+  "kcal": 185,
+  "protein": 4,
+  "carbs": 36,
+  "fat": 3,
+  "tags": [
+   "senior",
+   "soft"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Ripe banana, rice flour, milk, cardamom",
+  "desc": "Warm porridge of ripe banana and rice flour cooked in milk with cardamom. Bananas are rich in potassium."
+ },
+ {
+  "id": "m25_softdalrice",
+  "name": "Soft Dal Rice",
+  "kitchen": "Heart Kitchen",
+  "price": 129,
+  "kcal": 280,
+  "protein": 11,
+  "carbs": 50,
+  "fat": 4,
+  "tags": [
+   "senior",
+   "soft"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Toor dal, rice, turmeric, cumin, 1 tsp ghee, salt",
+  "desc": "Well-cooked toor dal and rice, mashed soft, tempered with a little ghee."
+ },
+ {
+  "id": "m26_steamedsoftrot",
+  "name": "Steamed Soft Roti with Dal",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 98,
+  "kcal": 280,
+  "protein": 13,
+  "carbs": 46,
+  "fat": 5,
+  "tags": [
+   "senior",
+   "soft"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": "Whole-wheat flour, moong dal, turmeric, cumin, a little oil, salt",
+  "desc": "Extra-soft whole-wheat rotis with a smooth moong dal, easy to chew."
+ },
+ {
+  "id": "m27_softpoha",
+  "name": "Soft Poha",
+  "kitchen": "Mom's Kitchen",
+  "price": 96,
+  "kcal": 180,
+  "protein": 4,
+  "carbs": 34,
+  "fat": 3,
+  "tags": [
+   "soft",
+   "recovery"
+  ],
+  "allergens": [],
+  "ingredients": "Flattened rice (poha), peas, turmeric, lemon juice, minimal oil, salt",
+  "desc": "Flattened rice softened in warm water with mashed peas, very gentle on the stomach."
+ },
+ {
+  "id": "m28_clearmoongsoup",
+  "name": "Clear Moong Soup",
+  "kitchen": "Tasty Home",
+  "price": 62,
+  "kcal": 75,
+  "protein": 6,
+  "carbs": 10,
+  "fat": 1,
+  "tags": [
+   "recovery",
+   "liquid"
+  ],
+  "allergens": [],
+  "ingredients": "Moong dal, ginger, cumin, turmeric, salt",
+  "desc": "Thin, clear moong dal soup with ginger, a good first meal during recovery."
+ },
+ {
+  "id": "m29_barleywatersou",
+  "name": "Barley Water Soup",
+  "kitchen": "Sunrise Kitchen",
+  "price": 73,
+  "kcal": 85,
+  "protein": 3,
+  "carbs": 16,
+  "fat": 1,
+  "tags": [
+   "recovery",
+   "liquid"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": "Barley, carrot, celery, black pepper, salt",
+  "desc": "Light barley water soup with vegetables, soothing and hydrating."
+ },
+ {
+  "id": "m30_riceporridgewi",
+  "name": "Rice Porridge with Ghee",
+  "kitchen": "Wellness Bowl",
+  "price": 62,
+  "kcal": 125,
+  "protein": 3,
+  "carbs": 22,
+  "fat": 3,
+  "tags": [
+   "recovery",
+   "liquid"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Rice, water, 1 tsp ghee, pinch of salt",
+  "desc": "Thin rice porridge finished with a little ghee, a classic comfort food during illness."
+ },
+ {
+  "id": "m31_buttermilkchaa",
+  "name": "Buttermilk (Chaas)",
+  "kitchen": "Heart Kitchen",
+  "price": 60,
+  "kcal": 40,
+  "protein": 3,
+  "carbs": 5,
+  "fat": 1,
+  "tags": [
+   "liquid"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Curd, water, roasted cumin, mint, pinch of salt",
+  "desc": "Spiced buttermilk (about 200 ml) with roasted cumin, cooling and light."
+ },
+ {
+  "id": "m32_coconutwaterbo",
+  "name": "Coconut Water Bowl",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 63,
+  "kcal": 65,
+  "protein": 2,
+  "carbs": 10,
+  "fat": 2,
+  "tags": [
+   "liquid"
+  ],
+  "allergens": [],
+  "ingredients": "Tender coconut water, tender coconut pulp",
+  "desc": "Tender coconut water with a little soft coconut pulp. Rich in potassium."
+ },
+ {
+  "id": "m33_ricekanji",
+  "name": "Rice Kanji",
+  "kitchen": "Mom's Kitchen",
+  "price": 60,
+  "kcal": 90,
+  "protein": 2,
+  "carbs": 18,
+  "fat": 1,
+  "tags": [
+   "liquid"
+  ],
+  "allergens": [],
+  "ingredients": "Rice, water, pinch of salt",
+  "desc": "Thin rice kanji (rice water) that is easy on a weak stomach."
+ },
+ {
+  "id": "m34_herbalsoup",
+  "name": "Herbal Soup",
+  "kitchen": "Tasty Home",
+  "price": 65,
+  "kcal": 30,
+  "protein": 1,
+  "carbs": 4,
+  "fat": 1,
+  "tags": [
+   "liquid"
+  ],
+  "allergens": [],
+  "ingredients": "Tulsi, ginger, black pepper, mixed vegetable stock, salt",
+  "desc": "Warm herbal broth with tulsi, ginger and pepper."
+ },
+ {
+  "id": "m35_tomatorasam",
+  "name": "Tomato Rasam",
+  "kitchen": "Sunrise Kitchen",
+  "price": 75,
+  "kcal": 65,
+  "protein": 2,
+  "carbs": 10,
+  "fat": 2,
+  "tags": [
+   "liquid"
+  ],
+  "allergens": [
+   "garlic"
+  ],
+  "ingredients": "Tomato, tamarind, garlic, black pepper, cumin, curry leaves, a little oil",
+  "desc": "Tangy, peppery tomato rasam served as a thin soup. Contains tomato, so high in potassium."
+ },
+ {
+  "id": "m36_paneerroll",
+  "name": "Paneer Roll",
+  "kitchen": "Wellness Bowl",
+  "price": 122,
+  "kcal": 300,
+  "protein": 16,
+  "carbs": 32,
+  "fat": 12,
+  "tags": [
+   "highprotein",
+   "kids"
+  ],
+  "allergens": [
+   "dairy",
+   "gluten",
+   "onion"
+  ],
+  "ingredients": "Paneer, whole-wheat roti, capsicum, onion, mild spices",
+  "desc": "Whole-wheat roll filled with mildly spiced paneer and capsicum, a filling snack for kids."
+ },
+ {
+  "id": "m37_cheesesandwich",
+  "name": "Cheese Sandwich (Kids)",
+  "kitchen": "Heart Kitchen",
+  "price": 100,
+  "kcal": 265,
+  "protein": 12,
+  "carbs": 30,
+  "fat": 11,
+  "tags": [
+   "kids",
+   "highprotein"
+  ],
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "ingredients": "Whole-wheat bread, cheese, cucumber, butter",
+  "desc": "Grilled whole-wheat sandwich with cheese and cucumber."
+ },
+ {
+  "id": "m38_sproutpeanutsa",
+  "name": "Sprout & Peanut Salad",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 129,
+  "kcal": 250,
+  "protein": 14,
+  "carbs": 28,
+  "fat": 9,
+  "tags": [
+   "highprotein",
+   "kids"
+  ],
+  "allergens": [
+   "nuts"
+  ],
+  "ingredients": "Moong sprouts, roasted peanuts, cucumber, lemon juice, chaat masala",
+  "desc": "Moong sprouts with roasted peanuts and lemon, crunchy and protein-rich."
+ },
+ {
+  "id": "m39_sproutspaneerb",
+  "name": "Sprouts & Paneer Bowl",
+  "kitchen": "Mom's Kitchen",
+  "price": 112,
+  "kcal": 245,
+  "protein": 17,
+  "carbs": 22,
+  "fat": 10,
+  "tags": [
+   "highprotein",
+   "normal"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Moong sprouts, paneer, cucumber, coriander, lemon juice, black pepper",
+  "desc": "Sprouts tossed with soft paneer cubes, cucumber and herbs."
+ },
+ {
+  "id": "m40_soyachunkcurry",
+  "name": "Soya Chunk Curry",
+  "kitchen": "Tasty Home",
+  "price": 141,
+  "kcal": 245,
+  "protein": 20,
+  "carbs": 26,
+  "fat": 7,
+  "tags": [
+   "highprotein",
+   "normal"
+  ],
+  "allergens": [
+   "soy",
+   "onion",
+   "garlic"
+  ],
+  "ingredients": "Soya chunks, onion, tomato, garlic, ginger, coriander, light oil",
+  "desc": "Hearty soya chunk curry, high in plant protein."
+ },
+ {
+  "id": "m41_tofubhurji",
+  "name": "Tofu Bhurji",
+  "kitchen": "Sunrise Kitchen",
+  "price": 128,
+  "kcal": 185,
+  "protein": 15,
+  "carbs": 9,
+  "fat": 10,
+  "tags": [
+   "highprotein",
+   "normal"
+  ],
+  "allergens": [
+   "soy",
+   "onion"
+  ],
+  "ingredients": "Tofu, onion, tomato, turmeric, cumin, a little oil",
+  "desc": "Scrambled tofu with onion and tomato, a soy-based alternative to paneer bhurji."
+ },
+ {
+  "id": "m42_idlisambar",
+  "name": "Idli Sambar",
+  "kitchen": "Wellness Bowl",
+  "price": 114,
+  "kcal": 235,
+  "protein": 10,
+  "carbs": 42,
+  "fat": 3,
+  "tags": [
+   "normal",
+   "mood"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Rice, urad dal, toor dal, mixed vegetables, tamarind, onion, sambar spices",
+  "desc": "Three steamed idlis with sambar, a comforting South Indian breakfast."
+ },
+ {
+  "id": "m43_vegetablepulao",
+  "name": "Vegetable Pulao",
+  "kitchen": "Heart Kitchen",
+  "price": 110,
+  "kcal": 295,
+  "protein": 6,
+  "carbs": 52,
+  "fat": 7,
+  "tags": [
+   "normal",
+   "mood"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Basmati rice, peas, carrot, beans, onion, whole spices, oil",
+  "desc": "Mildly spiced basmati pulao with peas, carrot and beans."
+ },
+ {
+  "id": "m44_fruitcustardli",
+  "name": "Fruit Custard (Light)",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 119,
+  "kcal": 180,
+  "protein": 4,
+  "carbs": 34,
+  "fat": 3,
+  "tags": [
+   "normal",
+   "mood"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Toned milk, custard powder, seasonal fruits, a small amount of sugar",
+  "desc": "Chilled custard with seasonal fruit. Contains some added sugar, so not suited to diabetic diets."
+ },
+ {
+  "id": "m45_bananasmoothie",
+  "name": "Banana Smoothie Bowl",
+  "kitchen": "Mom's Kitchen",
+  "price": 103,
+  "kcal": 220,
+  "protein": 6,
+  "carbs": 40,
+  "fat": 4,
+  "tags": [
+   "normal",
+   "mood"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Banana, curd, milk, cinnamon",
+  "desc": "Thick banana and curd smoothie bowl. Bananas are rich in potassium."
+ },
+ {
+  "id": "m46_mixedberrybowl",
+  "name": "Mixed Berry Bowl",
+  "kitchen": "Tasty Home",
+  "price": 112,
+  "kcal": 125,
+  "protein": 3,
+  "carbs": 24,
+  "fat": 2,
+  "tags": [
+   "normal",
+   "mood"
+  ],
+  "allergens": [],
+  "ingredients": "Strawberries, blueberries, pomegranate, mint, chia seeds",
+  "desc": "Berries and pomegranate with mint and chia seeds, no added sugar."
+ },
+ {
+  "id": "m47_coconutladooli",
+  "name": "Coconut Ladoo (Light Sugar)",
+  "kitchen": "Sunrise Kitchen",
+  "price": 60,
+  "kcal": 145,
+  "protein": 3,
+  "carbs": 18,
+  "fat": 7,
+  "tags": [
+   "mood",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Desiccated coconut, jaggery, cardamom",
+  "desc": "Two small coconut ladoos sweetened with jaggery instead of refined sugar."
+ },
+ {
+  "id": "m48_roastedmakhana",
+  "name": "Roasted Makhana Snack",
+  "kitchen": "Wellness Bowl",
+  "price": 84,
+  "kcal": 120,
+  "protein": 3,
+  "carbs": 20,
+  "fat": 3,
+  "tags": [
+   "mood",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Makhana (fox nuts), a little olive oil, black pepper, rock salt",
+  "desc": "Crunchy fox nuts (makhana) dry-roasted with a little oil and pepper."
+ },
+ {
+  "id": "m49_sweetpotatocha",
+  "name": "Sweet Potato Chaat",
+  "kitchen": "Heart Kitchen",
+  "price": 83,
+  "kcal": 150,
+  "protein": 3,
+  "carbs": 30,
+  "fat": 2,
+  "tags": [
+   "mood",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Sweet potato, lemon juice, chaat masala, coriander",
+  "desc": "Boiled sweet potato cubes with lemon and chaat masala, naturally sweet."
+ },
+ {
+  "id": "m50_masalachailite",
+  "name": "Masala Chai Lite",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 60,
+  "kcal": 80,
+  "protein": 3,
+  "carbs": 10,
+  "fat": 3,
+  "tags": [
+   "mood"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "ingredients": "Tea leaves, milk, ginger, cardamom, a little sugar",
+  "desc": "Light masala tea with milk and less sugar (about 150 ml). Contains caffeine."
+ },
+ {
+  "id": "m51_miniidliwithsa",
+  "name": "Mini Idli with Sambar",
+  "kitchen": "Mom's Kitchen",
+  "price": 99,
+  "kcal": 180,
+  "protein": 8,
+  "carbs": 32,
+  "fat": 2,
+  "tags": [
+   "kids"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Rice, urad dal, toor dal, mixed vegetables, tamarind, onion, sambar spices",
+  "desc": "Bite-sized idlis with a mild sambar, easy for kids to eat."
+ },
+ {
+  "id": "m52_apple",
+  "name": "Fresh Apple Slices",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 70,
+  "kcal": 95,
+  "protein": 0.5,
+  "carbs": 25,
+  "fat": 0.3,
+  "tags": [
+   "normal",
+   "diabetic",
+   "heart",
+   "senior",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh apple",
+  "desc": "Crisp apple, washed and sliced. A simple fibre-rich snack."
+ },
+ {
+  "id": "m53_guava",
+  "name": "Fresh Guava (Amrood)",
+  "kitchen": "Sunrise Kitchen",
+  "price": 60,
+  "kcal": 112,
+  "protein": 4,
+  "carbs": 24,
+  "fat": 1.5,
+  "tags": [
+   "normal",
+   "diabetic",
+   "heart",
+   "senior"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh guava",
+  "desc": "Ripe guava cut into pieces. High in fibre and vitamin C."
+ },
+ {
+  "id": "m54_orange",
+  "name": "Fresh Orange (Santra)",
+  "kitchen": "Sunrise Kitchen",
+  "price": 65,
+  "kcal": 62,
+  "protein": 1.2,
+  "carbs": 15,
+  "fat": 0.2,
+  "tags": [
+   "normal",
+   "recovery",
+   "heart",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh orange",
+  "desc": "Juicy orange segments, a light vitamin C boost."
+ },
+ {
+  "id": "m55_pomegranate",
+  "name": "Pomegranate (Anaar) Bowl",
+  "kitchen": "Wellness Bowl",
+  "price": 90,
+  "kcal": 140,
+  "protein": 3,
+  "carbs": 32,
+  "fat": 2,
+  "tags": [
+   "normal",
+   "recovery",
+   "heart",
+   "senior"
+  ],
+  "allergens": [],
+  "ingredients": "Pomegranate seeds",
+  "desc": "Fresh pomegranate seeds, easy to eat and rich in antioxidants."
+ },
+ {
+  "id": "m56_watermelon",
+  "name": "Watermelon (Tarbooz) Cubes",
+  "kitchen": "Tasty Home",
+  "price": 70,
+  "kcal": 85,
+  "protein": 1.7,
+  "carbs": 21,
+  "fat": 0.4,
+  "tags": [
+   "normal",
+   "recovery",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh watermelon",
+  "desc": "Chilled watermelon cubes, hydrating and light."
+ },
+ {
+  "id": "m57_pear",
+  "name": "Fresh Pear (Nashpati)",
+  "kitchen": "Green Bowl Kitchen",
+  "price": 75,
+  "kcal": 100,
+  "protein": 0.6,
+  "carbs": 27,
+  "fat": 0.2,
+  "tags": [
+   "normal",
+   "diabetic",
+   "heart",
+   "senior"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh pear",
+  "desc": "Soft ripe pear, sliced. Gentle on the stomach and rich in fibre."
+ },
+ {
+  "id": "m58_melon",
+  "name": "Muskmelon (Kharbooja) Bowl",
+  "kitchen": "Tasty Home",
+  "price": 70,
+  "kcal": 60,
+  "protein": 1.5,
+  "carbs": 14,
+  "fat": 0.3,
+  "tags": [
+   "normal",
+   "recovery",
+   "kids"
+  ],
+  "allergens": [],
+  "ingredients": "Fresh muskmelon",
+  "desc": "Sweet muskmelon pieces with high water content."
+ },
+ {
+  "id": "m59_chanachawalbow",
+  "name": "Chana Chawal Salad Bowl",
+  "kitchen": "Heart Kitchen",
+  "price": 130,
+  "kcal": 340,
+  "protein": 14,
+  "carbs": 54,
+  "fat": 6,
+  "tags": [
+   "normal",
+   "highprotein",
+   "heart"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Chickpeas, rice, cucumber, tomato, onion, coriander, lemon",
+  "desc": "Boiled chickpeas over rice with cucumber, tomato and onion."
+ },
+ {
+  "id": "m60_cornvegsoup",
+  "name": "Corn Veg Soup",
+  "kitchen": "Mom's Kitchen",
+  "price": 95,
+  "kcal": 140,
+  "protein": 5,
+  "carbs": 24,
+  "fat": 3,
+  "tags": [
+   "recovery",
+   "liquid",
+   "kids",
+   "soft"
+  ],
+  "allergens": [],
+  "ingredients": "Sweet corn, carrot, beans, black pepper, salt",
+  "desc": "Warm, lightly spiced soup with sweet corn and vegetables."
+ },
+ {
+  "id": "m61_rotisabzithali",
+  "name": "Roti Sabzi Thali",
+  "kitchen": "Tasty Home",
+  "price": 110,
+  "kcal": 290,
+  "protein": 9,
+  "carbs": 46,
+  "fat": 7,
+  "tags": [
+   "normal",
+   "heart",
+   "senior"
+  ],
+  "allergens": [
+   "gluten",
+   "onion"
+  ],
+  "ingredients": "Whole wheat flour, mixed vegetables, onion, turmeric, oil",
+  "desc": "Soft whole-wheat roti with a mixed vegetable sabzi."
+ },
+ {
+  "id": "m62_idlicoconutchu",
+  "name": "Idli with Sambar and Chutney",
+  "kitchen": "Sunrise Kitchen",
+  "price": 105,
+  "kcal": 230,
+  "protein": 8,
+  "carbs": 42,
+  "fat": 3,
+  "tags": [
+   "normal",
+   "senior",
+   "soft",
+   "recovery"
+  ],
+  "allergens": [
+   "onion"
+  ],
+  "ingredients": "Rice, urad dal, toor dal, vegetables, onion, spices",
+  "desc": "Steamed idlis served with sambar and green chutney."
+ }
+]

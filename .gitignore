@@ -1,0 +1,7 @@
+*.env
+!.env.example
+carebite.db*
+node_modules/
+backups/
+public/assets/meals/uploads/
+config.bat
