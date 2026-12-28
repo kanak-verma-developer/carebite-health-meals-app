@@ -341,6 +341,7 @@ app.post('/api/ai/chat',auth,aiLimiter,aiDailyCap,(req,res)=>ai.handle(req,res,{
 const ML=require('./ml')({db,ai,auth,rate,J}); app.use('/api/ml',ML.router); // machine-learning recommendations + intent model
 app.get('/api/health',(req,res)=>{ try{ db.prepare('SELECT 1').get(); res.json({ok:true}); }catch(e){ res.status(500).json({ok:false}); } });
 app.use(express.static(path.join(__dirname,'..','public'),{dotfiles:'deny',index:'index.html'}));
+require('./auto')({app,db,auth,role,moveNext});
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use((err,req,res,next)=>{ if(err&&err.type==='entity.parse.failed') return res.status(400).json({error:'Bad request'}); if(err&&err.type==='entity.too.large') return res.status(413).json({error:'Too much data'}); console.error('ERROR',req.method,req.path,err&&err.message); res.status(500).json({error:'Something went wrong. Please try again.'}); });
 process.on('unhandledRejection',e=>console.error('UNHANDLED',e&&e.message)); process.on('uncaughtException',e=>{ console.error('UNCAUGHT',e&&e.message); });

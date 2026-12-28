@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Mode</title>
+<body style="font-family:sans-serif;max-width:320px;margin:40px auto">
+<h2>CareBite Auto Mode</h2>
+<input id="p" placeholder="Admin phone"><br><br>
+<input id="w" type="password" placeholder="Password"><br><br>
+<button id="l">Login</button> <button id="t" hidden></button>
+<p id="m"></p>
+<script>
+let token, on;
+const $=id=>document.getElementById(id);
+async function api(url,body){
+  const r=await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body&&JSON.stringify(body)});
+  const d=await r.json(); if(!r.ok) throw new Error(d.error); return d;
+}
+function show(v){ on=v; $('t').hidden=false; $('t').textContent=v?'Turn OFF':'Turn ON'; $('m').textContent='Auto accept: '+(v?'ON':'OFF'); }
+const fail=e=>$('m').textContent=e.message;
+$('l').onclick=async()=>{ try{ token=(await api('/api/auth/login',{phone:$('p').value,password:$('w').value})).token; show((await api('/api/admin/auto')).on); }catch(e){ fail(e); } };
+$('t').onclick=async()=>{ try{ show((await api('/api/admin/auto',{on:!on})).on); }catch(e){ fail(e); } };
+</script>
