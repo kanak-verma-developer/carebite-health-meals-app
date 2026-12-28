@@ -20,6 +20,12 @@ module.exports=({app,db,auth,role,moveNext})=>{
       db.prepare('SELECT * FROM orders WHERE status=0 AND rejected=0 AND cancelled=0 AND created<? AND created>?')
         .all(now-60000,now-3600000)
         .forEach(o=>{ if(!needsHuman(o)&&inStock(o)){ moveNext(o); console.log('Auto accepted order',o.id); } });
+    // AUTO RIDER
+      db.prepare('SELECT * FROM orders WHERE status=3 AND partner IS NULL AND rejected=0 AND cancelled=0').all().forEach(o=>{
+        if(now-JSON.parse(o.times)[3]<60000) return;
+        const r=db.prepare("SELECT phone FROM users u WHERE role='Delivery Partner' AND status='active' AND NOT EXISTS(SELECT 1 FROM orders WHERE partner=u.phone AND status=4 AND rejected=0 AND cancelled=0) LIMIT 1").get();
+        if(r&&db.prepare('UPDATE orders SET partner=? WHERE id=? AND partner IS NULL AND status=3').run(r.phone,o.id).changes){ moveNext(o); console.log('Auto assigned order',o.id); }
+      });
     }catch(e){ console.error('AUTO failed:',e.message); }
   },15000).unref();
 };
