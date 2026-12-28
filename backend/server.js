@@ -122,7 +122,7 @@ const CUSTOM={
   clean:v=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim(),
   item(it){ const opts=(Array.isArray(it&&it.opts)?it.opts:[]).filter((o,i,a)=>CUSTOM.OPTS[o]&&a.indexOf(o)===i).slice(0,8), note=CUSTOM.clean(it&&it.note).slice(0,150); const o={}; if(opts.length) o.opts=opts; if(note) o.note=note; return o; },
   order(b,phone){ b=b||{}; const a=b.allergy||{}; const stored=(J((db.prepare('SELECT data FROM users WHERE phone=?').get(phone)||{}).data)||{}).user||{};
-    const text=CUSTOM.clean([a.text,stored.allergies].filter(Boolean).join(', ')).slice(0,200);
+    const text=CUSTOM.clean([a.text,stored.allergies].filter(Boolean).join(',').split(',').filter(x=>!/^\s*(no|none|nil|na|nahi|no allergy|no allergies|koi nahi)?\s*\.?\s*$/i.test(x)).join(', ')).slice(0,200);
     const tags=[...new Set([...(Array.isArray(a.tags)?a.tags:[]),...(Array.isArray(stored.allergyTags)?stored.allergyTags:[]),...ai.tagsFromText(text)])].filter(t=>ai.ALLERGY_TAGS.includes(t));
     return {orderNote:CUSTOM.clean(b.orderNote).slice(0,200),allergy:{tags,text,none:!!a.none&&!tags.length&&!text}}; },
   // refuse an order that contains something the customer is allergic to (server-side safety net, the app blocks it first)
