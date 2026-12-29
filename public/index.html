@@ -1999,7 +1999,7 @@ function render(){
 }
 syncAllergyTags(); // turn the allergy note (e.g. "No onion, no garlic") into tags
 applyTheme();
-render();
+setTimeout(()=>render(),0);
 appTick(); setInterval(appTick,20000);
 // resume any in-progress order timers after reload — only orders the kitchen
 // already accepted (statusIndex 1-4) should keep auto-progressing; a fresh
