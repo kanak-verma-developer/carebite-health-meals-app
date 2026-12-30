@@ -122,7 +122,7 @@ const CUSTOM={
   clean:v=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim(),
   item(it){ const opts=(Array.isArray(it&&it.opts)?it.opts:[]).filter((o,i,a)=>CUSTOM.OPTS[o]&&a.indexOf(o)===i).slice(0,8), note=CUSTOM.clean(it&&it.note).slice(0,150); const o={}; if(opts.length) o.opts=opts; if(note) o.note=note; return o; },
   order(b,phone){ b=b||{}; const a=b.allergy||{}; const stored=(J((db.prepare('SELECT data FROM users WHERE phone=?').get(phone)||{}).data)||{}).user||{};
-    const text=CUSTOM.clean([a.text,stored.allergies].filter(Boolean).join(', ')).slice(0,200);
+    const text=CUSTOM.clean([a.text,stored.allergies].filter(Boolean).join(',').split(',').filter(x=>!/^\s*(no|none|nil|na|nahi|no allergy|no allergies|koi nahi)?\s*\.?\s*$/i.test(x)).join(', ')).slice(0,200);
     const tags=[...new Set([...(Array.isArray(a.tags)?a.tags:[]),...(Array.isArray(stored.allergyTags)?stored.allergyTags:[]),...ai.tagsFromText(text)])].filter(t=>ai.ALLERGY_TAGS.includes(t));
     return {orderNote:CUSTOM.clean(b.orderNote).slice(0,200),allergy:{tags,text,none:!!a.none&&!tags.length&&!text}}; },
   // refuse an order that contains something the customer is allergic to (server-side safety net, the app blocks it first)
@@ -341,6 +341,7 @@ app.post('/api/ai/chat',auth,aiLimiter,aiDailyCap,(req,res)=>ai.handle(req,res,{
 const ML=require('./ml')({db,ai,auth,rate,J}); app.use('/api/ml',ML.router); // machine-learning recommendations + intent model
 app.get('/api/health',(req,res)=>{ try{ db.prepare('SELECT 1').get(); res.json({ok:true}); }catch(e){ res.status(500).json({ok:false}); } });
 app.use(express.static(path.join(__dirname,'..','public'),{dotfiles:'deny',index:'index.html'}));
+require('./auto')({app,db,auth,role,moveNext});
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use((err,req,res,next)=>{ if(err&&err.type==='entity.parse.failed') return res.status(400).json({error:'Bad request'}); if(err&&err.type==='entity.too.large') return res.status(413).json({error:'Too much data'}); console.error('ERROR',req.method,req.path,err&&err.message); res.status(500).json({error:'Something went wrong. Please try again.'}); });
 process.on('unhandledRejection',e=>console.error('UNHANDLED',e&&e.message)); process.on('uncaughtException',e=>{ console.error('UNCAUGHT',e&&e.message); });
